@@ -27,6 +27,10 @@ describe("Featured project links", () => {
       projectName: "Quality Command Center",
       repository: "https://github.com/shelb-doc/quality-command-center",
     },
+    {
+      projectName: "Banking Playwright Demo",
+      repository: "https://github.com/shelb-doc/banking-playwright-demo",
+    },
   ])(
     "$projectName has an accessible, safe GitHub repository link",
     ({ projectName, repository }) => {
@@ -48,6 +52,25 @@ describe("Featured project links", () => {
     },
   );
 
+  test("Banking Playwright Demo links to the live Render demo", () => {
+    const heading = within(projectsSection).getByRole("heading", {
+      level: 3,
+      name: "Banking Playwright Demo",
+    });
+    const projectCard = heading.closest(".project-card");
+
+    const link = within(projectCard).getByRole("link", {
+      name: "View live demo",
+    });
+
+    expect(link).toHaveAttribute(
+      "href",
+      "https://banking-playwright-demo.onrender.com/",
+    );
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
   test.each([
     {
       projectName: "Bash File Organizer",
@@ -61,6 +84,11 @@ describe("Featured project links", () => {
       projectName: "Quality Command Center",
       qualityFocus:
         /release readiness.*production triage.*exploratory testing.*automation refactoring/i,
+    },
+    {
+      projectName: "Banking Playwright Demo",
+      qualityFocus:
+        /session-isolated.*concurrent overdraft prevention.*idempotent retries.*error-code/i,
     },
   ])(
     "$projectName explains its quality focus",
