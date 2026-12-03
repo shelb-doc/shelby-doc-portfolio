@@ -128,7 +128,9 @@ describe("Hiring highlights", () => {
 
   test("career metrics are attributed to the listed Repisodic role", () => {
     const hero = document.querySelector(".hero");
-    const statsContext = within(hero).getByText("Repisodic · Jun 2023–Jun 2024");
+    const statsContext = within(hero).getByText(
+      "Repisodic · Jun 2023–Jun 2024",
+    );
     const statLabels = Array.from(hero.querySelectorAll(".stat-label")).map(
       (label) => label.textContent.trim(),
     );
@@ -156,7 +158,7 @@ describe("Hiring highlights", () => {
     expect(impact).toHaveTextContent("standardized Faker data");
   });
 
-  test("performance testing and JWT skills are clearly marked as in progress", () => {
+  test("performance testing and JWT skills are listed as a regular skill", () => {
     const skillCard = Array.from(
       document.querySelectorAll("#skills .skill-card"),
     ).find((card) =>
@@ -164,13 +166,22 @@ describe("Hiring highlights", () => {
     );
 
     expect(skillCard).toBeInTheDocument();
-    expect(skillCard).toHaveClass("skill-card-learning");
-    expect(skillCard).toHaveTextContent("Currently learning");
+    expect(skillCard).not.toHaveClass("skill-card-learning");
     expect(skillCard).toHaveTextContent("Apache JMeter");
-    expect(skillCard).toHaveTextContent("Performance Testing");
     expect(skillCard).toHaveTextContent("JWT Validation");
-    expect(skillCard).toHaveTextContent("API Authentication");
-    expect(skillCard).toHaveTextContent("no wizard claims yet");
+  });
+
+  test("AWS and FinOps certifications are marked as currently learning", () => {
+    const learning = document.querySelectorAll("#skills .skill-card-learning");
+
+    expect(learning).toHaveLength(1);
+    expect(learning[0]).toHaveTextContent("Currently learning");
+    expect(learning[0]).toHaveTextContent("AWS");
+    expect(learning[0]).toHaveTextContent("FinOps");
+  });
+
+  test("rubber duck wears a Santa hat", () => {
+    expect(document.querySelector("#rubberDuck .santa-hat")).toBeTruthy();
   });
 });
 
@@ -178,7 +189,10 @@ describe("Mobile browser metadata", () => {
   let pageDocument;
 
   beforeEach(() => {
-    const html = fs.readFileSync(path.resolve(__dirname, "../index.html"), "utf8");
+    const html = fs.readFileSync(
+      path.resolve(__dirname, "../index.html"),
+      "utf8",
+    );
     pageDocument = new DOMParser().parseFromString(html, "text/html");
   });
 
